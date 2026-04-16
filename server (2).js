@@ -17,7 +17,12 @@ app.get('/', (req, res) => {
     res.send('✅ Сервер работает! Отправляйте POST запросы на /api/steal');
 });
 
+// Обработка 404 (если путь не найден)
+app.use((req, res) => {
+    res.status(404).send('Страница не найдена. Используйте /api/steal для отправки данных');
+});
+
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Сервер запущен на порту ${PORT}`);
 });
